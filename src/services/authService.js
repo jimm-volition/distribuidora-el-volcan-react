@@ -1,6 +1,6 @@
 import { api } from "./http";
 
-const BASE = import.meta.env.VITE_AUTH_URL;
+const BASE = import.meta.env.VITE_API_URL;
 
 /** POST /api/v1/auth/login -> { token, correo, rol, nombre } */
 export function login(correo, password) {

@@ -59,7 +59,7 @@ export default function AuthProvider({ children }) {
       });
   }, [cerrarSesion]);
 
-  // Cualquier 401 de Auth o de Pedidos a una peticion con token cierra la sesion.
+  // Cualquier 401 del backend a una peticion con token cierra la sesion.
   useEffect(() => {
     const alExpirar = () => cerrarSesion(AVISO_EXPIRADA);
     window.addEventListener(EVENTO_SESION_EXPIRADA, alExpirar);
