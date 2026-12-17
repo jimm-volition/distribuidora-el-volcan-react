@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import ListaProductos from "../../components/ListaProductos";
 
 const productosPrueba = [
@@ -9,12 +10,12 @@ const productosPrueba = [
 
 describe("ListaProductos", () => {
   it("renderiza tantas tarjetas como productos recibe", () => {
-    render(<ListaProductos productos={productosPrueba} onAgregar={() => {}} />);
+    render(<ListaProductos productos={productosPrueba} onAgregar={() => {}} />, { wrapper: MemoryRouter });
     expect(screen.getAllByRole("article")).toHaveLength(productosPrueba.length);
   });
 
   it("muestra un mensaje cuando la lista está vacía", () => {
-    render(<ListaProductos productos={[]} onAgregar={() => {}} />);
+    render(<ListaProductos productos={[]} onAgregar={() => {}} />, { wrapper: MemoryRouter });
     expect(screen.getByText("No encontramos productos con esa búsqueda.")).toBeInTheDocument();
   });
 });

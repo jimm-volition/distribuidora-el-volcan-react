@@ -1,6 +1,6 @@
 function Buscador({ valor, onCambiar }) {
   return (
-    <div className="mb-4">
+    <div className="mb-4" role="search">
       <label htmlFor="buscar-producto" className="form-label fw-bold">
         Buscar producto
       </label>
