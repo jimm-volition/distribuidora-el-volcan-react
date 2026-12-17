@@ -61,7 +61,7 @@ function Nosotros() {
                 </span>
                 <h2 className="h3 mb-3">¿Qué ofrecemos?</h2>
                 <p>
-                  Distribuimos cilindros de gas licuado de 5, 11 y 15 kg para
+                  Distribuimos cilindros de gas licuado de 5, 11, 15 y 45 kg para
                   clientes residenciales y comerciales.
                 </p>
                 <Link className="btn btn-outline-dark mt-auto" to="/catalogo">
