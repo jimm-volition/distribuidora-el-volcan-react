@@ -38,9 +38,11 @@ function CarritoProvider({ children }) {
     setItems((actuales) => {
       const existente = actuales.find((item) => item.codigo === producto.codigo);
       if (existente) {
+        // Se toman los datos nuevos del producto (precio y stock) y no se supera lo disponible.
+        const tope = Number.isFinite(producto.stock) ? producto.stock : Infinity;
         return actuales.map((item) =>
           item.codigo === producto.codigo
-            ? { ...item, cantidad: item.cantidad + 1 }
+            ? { ...producto, cantidad: Math.min(item.cantidad + 1, tope) }
             : item,
         );
       }

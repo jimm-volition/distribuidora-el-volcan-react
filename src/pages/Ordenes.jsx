@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cambiarEstado, listarBoletas } from "../services/boletaService";
 import { useAuth } from "../context/useAuth";
+import { NOMBRE_PAGO } from "../utils/pagos";
 import { formatearPrecio } from "../utils/precio";
 
 // El backend solo acepta estas transiciones; estados finales no se pueden modificar.
@@ -55,12 +56,14 @@ export default function Ordenes() {
         return (
           <article className="card p-3 mb-3" key={boleta.id}>
             <div className="d-flex justify-content-between gap-2 flex-wrap">
-              <strong>Boleta #{boleta.id}</strong>
+              <strong>Boleta #{boleta.id} · {new Date(boleta.fecha).toLocaleDateString("es-CL")}</strong>
               <span>{boleta.estado} · {formatearPrecio(boleta.total)}</span>
             </div>
             <p className="mb-1">{boleta.nombreCliente} · {boleta.clienteCorreo}</p>
             {boleta.telefono && <p className="mb-1">Teléfono: {boleta.telefono}</p>}
             <p className="mb-1">{boleta.direccion}, {boleta.comuna}</p>
+            {boleta.indicaciones && <p className="mb-1">Indicaciones: {boleta.indicaciones}</p>}
+            {boleta.formaPago && <p className="mb-1">Pago: {NOMBRE_PAGO[boleta.formaPago]}</p>}
             <ul className="mb-2">
               {boleta.detalles?.map((detalle) => (
                 <li key={detalle.codigoProducto}>
