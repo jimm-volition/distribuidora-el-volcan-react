@@ -3,26 +3,24 @@ import { useEffect, useState } from "react";
 import Hero from "../components/Hero";
 import TarjetaInfo from "../components/TarjetaInfo";
 import ListaProductos from "../components/ListaProductos";
-import { productos } from "../data/productos";
 import { listarProductos } from "../services/productoService";
 import { useCarrito } from "../context/useCarrito";
 
 function Inicio() {
-  const [destacados, setDestacados] = useState(
-    import.meta.env.VITE_API_URL ? [] : productos.filter((producto) => producto.destacado),
-  );
+  const [destacados, setDestacados] = useState([]);
+  const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const { agregarProducto } = useCarrito();
   const [mensaje, setMensaje] = useState("");
 
   useEffect(() => {
-    if (!import.meta.env.VITE_API_URL) return;
     listarProductos()
       .then((lista) => {
         const cilindros = lista.filter((producto) => producto.categoria?.toLowerCase() === "cilindros de gas");
         setDestacados((cilindros.length ? cilindros : lista).slice(0, 4));
       })
-      .catch((e) => setError(e.message));
+      .catch((e) => setError(e.message))
+      .finally(() => setCargando(false));
   }, []);
 
   function agregar(producto) {
@@ -60,7 +58,33 @@ function Inicio() {
           </div>
           {mensaje && <p className="alert alert-success" role="status">{mensaje} <Link className="alert-link" to="/pedido">Ver carrito</Link></p>}
           {error && <p className="alert alert-danger" role="alert">No se pudo cargar el catálogo: {error}</p>}
-          {!error && <ListaProductos productos={destacados} onAgregar={agregar} />}
+          {cargando && <p role="status">Cargando productos...</p>}
+          {!cargando && !error && <ListaProductos productos={destacados} onAgregar={agregar} />}
+        </section>
+
+        <section className="mt-5" aria-labelledby="titulo-seguridad">
+          <div className="row g-4 align-items-center">
+            <div className="col-12 col-lg-7">
+              <video className="w-100 rounded" controls preload="metadata" poster="/video/uso-seguro.jpg">
+                <source src="/video/uso-seguro.mp4" type="video/mp4" />
+                Tu navegador no puede reproducir este video. Los consejos están escritos junto a él.
+              </video>
+            </div>
+            <div className="col-12 col-lg-5">
+              <h2 id="titulo-seguridad">Usa el gas de forma segura</h2>
+              <ul>
+                <li>Usa el cilindro siempre en posición vertical.</li>
+                <li>No retires el sello de seguridad con cuchillos ni tijeras.</li>
+                <li>Usa mangueras y reguladores certificados, nunca mangueras de jardín.</li>
+                <li>Revisa la fecha de vencimiento de la manguera y del regulador.</li>
+                <li>Guarda el cilindro al aire libre y a la sombra.</li>
+              </ul>
+              <p className="small text-muted mb-0">
+                Basado en recomendaciones de la SEC y de{" "}
+                <a href="https://sernac.cl/portal/607/w3-article-1297.html" target="_blank" rel="noreferrer">SERNAC</a>.
+              </p>
+            </div>
+          </div>
         </section>
       </main>
     </>

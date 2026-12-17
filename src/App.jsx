@@ -15,6 +15,7 @@ import RutaProtegida from "./components/RutaProtegida";
 import SoloCompradores from "./components/SoloCompradores";
 import AccesoDenegado from "./pages/AccesoDenegado";
 import AdminCategorias from "./pages/AdminCategorias";
+import AdminMensajes from "./pages/AdminMensajes";
 
 function App() {
   return (
@@ -31,8 +32,9 @@ function App() {
         <Route path="/contacto" element={<SoloCompradores denegado={<AccesoDenegado />}><Contacto /></SoloCompradores>} />
         <Route path="/ordenes" element={<RutaProtegida roles={["ADMIN", "VENDEDOR", "CLIENTE"]}><Ordenes /></RutaProtegida>} />
         <Route path="/admin/productos" element={<RutaProtegida roles={["ADMIN"]}><AdminProductos /></RutaProtegida>} />
-        <Route path="*" element={<NoEncontrada />} />
         <Route path="/admin/categorias" element={<RutaProtegida roles={["ADMIN"]}><AdminCategorias /></RutaProtegida>} />
+        <Route path="/admin/mensajes" element={<RutaProtegida roles={["ADMIN"]}><AdminMensajes /></RutaProtegida>} />
+        <Route path="*" element={<NoEncontrada />} />
       </Routes>
       <PiePagina />
     </>
