@@ -15,7 +15,8 @@ function Navegacion() {
   }
 
   return (
-    <Navbar expand="lg" className="navbar-volcan" sticky="top">
+    <header className="sticky-top">
+    <Navbar expand="lg" className="navbar-volcan">
       <Container>
         <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-2">
           <img src="/img/logo.png" alt="Logo distribuidora Gas El Volcán" />
@@ -33,6 +34,7 @@ function Navegacion() {
               <NavLink className="nav-link" to="/ordenes">{rol === "CLIENTE" ? "Mis pedidos" : "Órdenes"}</NavLink>
             )}
             {rol === "ADMIN" && <NavLink className="nav-link" to="/admin/productos">Productos</NavLink>}
+            {rol === "ADMIN" && <NavLink className="nav-link" to="/admin/mensajes">Mensajes</NavLink>}
             {usuario ? (
               <button className="nav-link btn btn-link" type="button" onClick={salir}>
                 Salir ({usuario.nombre} · {NOMBRE_ROL[rol] || rol})
@@ -44,6 +46,7 @@ function Navegacion() {
         </Navbar.Collapse>
       </Container>
     </Navbar>
+    </header>
   );
 }
 
